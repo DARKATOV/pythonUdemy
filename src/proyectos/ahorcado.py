@@ -109,8 +109,11 @@ class Hangman:
         return GALLOWS[len(GALLOWS) - 1 - self.lives]
 
     def guess(self, letter: str) -> Outcome:
-        letter = base_letter(letter.strip().lower()) if letter.strip() else ''
-        if len(letter) != 1 or letter not in ALPHABET:
+        letter = letter.strip().lower()
+        if len(letter) != 1:
+            return Outcome.INVALID
+        letter = base_letter(letter)
+        if letter not in ALPHABET:
             return Outcome.INVALID
         if letter in self.guessed or letter in self.misses:
             return Outcome.REPEATED
