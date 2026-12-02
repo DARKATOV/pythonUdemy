@@ -132,7 +132,10 @@ MENU = (
 
 def run(io: IO, root: Path | None = None) -> None:
     book = Cookbook.open(root or default_root())
-    io.say(f'Recetas en [bold]{escape(str(book.root))}[/]')
+    home = str(Path.home())
+    shown = str(book.root)
+    shown = '~' + shown.removeprefix(home) if shown.startswith(home) else shown
+    io.say(f'Recetas en [bold]{escape(shown)}[/]')
     while True:
         io.say(f'[bold]{book.count()}[/] recetas en [bold]{len(book.categories())}[/] categorías.')
         action = choose(io, 'Recetario', list(MENU))
