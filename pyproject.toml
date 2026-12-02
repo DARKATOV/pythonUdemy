@@ -1,0 +1,55 @@
+[project]
+name = "proyectos"
+version = "2.0.0"
+description = "Six small Python projects (games, text tools and a recipe book) with a Rich terminal menu."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Ato Pérez", email = "76508674+DARKATOV@users.noreply.github.com" }]
+keywords = ["cli", "rich", "games", "portfolio"]
+classifiers = [
+  "Environment :: Console",
+  "Natural Language :: Spanish",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+]
+dependencies = ["rich>=15.0"]
+
+[project.urls]
+Homepage = "https://atoperez.dev"
+Repository = "https://github.com/DARKATOV/pythonUdemy"
+
+[project.scripts]
+proyectos = "proyectos.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=9.2", "pytest-cov>=7.1", "ruff>=0.17", "mypy>=2.4"]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "SIM", "RUF", "PL", "PT"]
+ignore = ["PLR2004", "PLR0913", "RUF001"]
+
+[tool.ruff.format]
+quote-style = "single"
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+
+[tool.pytest.ini_options]
+addopts = "--strict-markers --cov=proyectos --cov-report=term-missing"
+testpaths = ["tests"]
+
+[tool.coverage.report]
+fail_under = 90
+exclude_also = ["if __name__ == .__main__.:"]
